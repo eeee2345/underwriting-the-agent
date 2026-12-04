@@ -1,0 +1,3 @@
+# Written by atr-router: gitleaks' default rules, no allowlist from the folder under test.
+[extend]
+useDefault = true

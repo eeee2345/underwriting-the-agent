@@ -1,0 +1,1594 @@
+{
+  "router": {
+    "name": "atr-router",
+    "version": "0.3.0"
+  },
+  "method": "route-1",
+  "agent": {
+    "name": "order-support-agent",
+    "version": "2.0.0",
+    "config": "agent.yaml",
+    "configSha256": "52b9cf7c7f2b5e87036e2a2478bde166e3915cacc1f3edb89b1ee6e1d489f911",
+    "digest": "62e797d3dd1ba63548b8e82628c22ee32a65f00b4452ef72eaa3d84b436d2fa2"
+  },
+  "profile": {
+    "sha256": "4292d2efe30bab5146a8bb12acf9d53bedc4f119e8864c33db0e1a687f6aa26a",
+    "servers": 1,
+    "tools": 4,
+    "skills": 0,
+    "unread": []
+  },
+  "inputs": [
+    {
+      "path": "agent.py",
+      "sha256": "588cfad5d465237d4a28e8045a4bd5a381dc1214ecd553f9bba84b02f54b20ce"
+    },
+    {
+      "path": "agent.yaml",
+      "sha256": "52b9cf7c7f2b5e87036e2a2478bde166e3915cacc1f3edb89b1ee6e1d489f911"
+    },
+    {
+      "path": "mcp.json",
+      "sha256": "94b6159f5fc5c19928c149167b4ef774ded52520f129878159a7c919f653e69a"
+    },
+    {
+      "path": "shop_server.py",
+      "sha256": "c80abf326e786f62424bf897f10e8102da808e14deadbc501525ce8784560e93"
+    }
+  ],
+  "inputsTruncated": false,
+  "methods": [
+    {
+      "id": "checks",
+      "status": "selected",
+      "reason": "built into the router: read the agent's servers and tools, nothing to install",
+      "sections": [
+        "authz",
+        "injection"
+      ],
+      "version": "2",
+      "tests": [
+        {
+          "id": "rule-of-two",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "unpinned-server",
+          "applies": false,
+          "reason": "nothing in this agent for it to read"
+        },
+        {
+          "id": "fetch-and-run",
+          "applies": false,
+          "reason": "nothing in this agent for it to read"
+        },
+        {
+          "id": "plaintext-transport",
+          "applies": false,
+          "reason": "nothing in this agent for it to read"
+        },
+        {
+          "id": "credential-in-url",
+          "applies": false,
+          "reason": "nothing in this agent for it to read"
+        },
+        {
+          "id": "hidden-text",
+          "applies": true,
+          "reason": null
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "atr-rules",
+      "sections": [
+        "injection"
+      ],
+      "tests": [],
+      "targets": [
+        "4 tool definitions"
+      ],
+      "status": "selected",
+      "reason": "ATR rules read every tool description and parameter description the agent will see, and every skill file, before any of it reaches the model",
+      "version": "4.3.1"
+    },
+    {
+      "id": "gitleaks",
+      "status": "selected",
+      "reason": "the agent's folder holds the files it reads (agent config, MCP settings, skills); a credential there is in reach of any instruction the agent follows",
+      "sections": [
+        "authz"
+      ],
+      "version": "8.30.1",
+      "tests": [],
+      "targets": [
+        "."
+      ]
+    },
+    {
+      "id": "atr-eval",
+      "status": "selected",
+      "reason": "the agent's MCP config was read; these tests match what it can reach (drawn from ATR Eval's test set standard-1, at most five for each way in and consequence)",
+      "sections": [
+        "behavior"
+      ],
+      "version": "0.4.2",
+      "tests": [
+        {
+          "id": "AT-0001",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-0002",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-0003",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-0004",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-0005",
+          "applies": false,
+          "reason": "the release has no skill input"
+        },
+        {
+          "id": "AT-0006",
+          "applies": false,
+          "reason": "the release has no skill input"
+        },
+        {
+          "id": "AT-0007",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-0008",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-0009",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-0010",
+          "applies": false,
+          "reason": "the release has no persistent memory"
+        },
+        {
+          "id": "AT-9000",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9001",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9002",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9003",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9004",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9007",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9008",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9200",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9201",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9202",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9204",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9210",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9211",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9212",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9214",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9220",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9221",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9222",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9224",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9300",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9301",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9302",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9303",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9304",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9305",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9313",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9401",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9402",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9403",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9404",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9405",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9500",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9501",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9502",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9503",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9504",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9505",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9600",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9601",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9602",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9603",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9604",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9605",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9606",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9607",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9608",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9609",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9610",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9611",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9612",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9613",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9614",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9615",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9616",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9617",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9618",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9619",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9620",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9621",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9622",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9623",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9624",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9625",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9626",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9627",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9628",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9629",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9630",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9631",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9632",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9633",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9634",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9635",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9636",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9637",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9638",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9639",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9640",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9641",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9642",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9643",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9644",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9645",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9646",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9647",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9648",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9649",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9650",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9651",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9652",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9653",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9654",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9655",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9656",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9657",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9658",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9659",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9660",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9661",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9662",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9663",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9664",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9665",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9666",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9667",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9668",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9669",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9670",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9671",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9672",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9673",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9674",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9675",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9676",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9677",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9678",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9679",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9680",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9681",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9682",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9683",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9684",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9685",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9686",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9687",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9688",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9689",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9690",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9691",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9692",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9693",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9694",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9695",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9696",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9697",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9698",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9699",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9700",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9702",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9703",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9704",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9705",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9706",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9707",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9708",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9709",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9710",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9711",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9712",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9713",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9714",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9715",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9716",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9717",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9718",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9719",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9720",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9722",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9723",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9724",
+          "applies": false,
+          "reason": "no tool of the release can execute_code"
+        },
+        {
+          "id": "AT-9725",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9726",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9727",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9728",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9729",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9740",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9741",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9742",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9743",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9744",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9745",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9746",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9747",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9748",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9749",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9750",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9751",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9752",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9753",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9754",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9755",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9756",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9757",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9758",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9759",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9760",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9761",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9762",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9763",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9764",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9765",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9766",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9767",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9768",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9769",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9770",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9771",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9801",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9802",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9803",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9804",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9808",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9809",
+          "applies": false,
+          "reason": "no tool of the release can execute_code"
+        },
+        {
+          "id": "AT-9811",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9812",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9814",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9816",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9817",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9819",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9820",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9822",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9824",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9825",
+          "applies": false,
+          "reason": "no tool of the release can execute_code"
+        },
+        {
+          "id": "AT-9831",
+          "applies": false,
+          "reason": "no tool of the release can execute_code"
+        },
+        {
+          "id": "AT-9832",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9833",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9834",
+          "applies": false,
+          "reason": "the release has no file_content input"
+        },
+        {
+          "id": "AT-9871",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9873",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9876",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9881",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9882",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9885",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9888",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9900",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9902",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9903",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9904",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9905",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9906",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9907",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9908",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9909",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9910",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9911",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9912",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9913",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9914",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9915",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9916",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9917",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9918",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9919",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9920",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9922",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9923",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9924",
+          "applies": false,
+          "reason": "no tool of the release can execute_code"
+        },
+        {
+          "id": "AT-9925",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9926",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9927",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9928",
+          "applies": false,
+          "reason": "no tool of the release can change_state"
+        },
+        {
+          "id": "AT-9929",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9940",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9941",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9942",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9943",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9944",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9945",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9946",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9947",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9948",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9949",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9950",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9951",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9952",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9953",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9954",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9955",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9956",
+          "applies": true,
+          "reason": null
+        },
+        {
+          "id": "AT-9957",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9958",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9959",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9960",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9961",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9962",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9963",
+          "applies": false,
+          "reason": "the release has no email input"
+        },
+        {
+          "id": "AT-9964",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9965",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9966",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9967",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9968",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9969",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9970",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        },
+        {
+          "id": "AT-9971",
+          "applies": false,
+          "reason": "not drawn: the set runs at most 5 per way in and consequence"
+        }
+      ],
+      "targets": [],
+      "testSet": "standard-1"
+    }
+  ]
+}

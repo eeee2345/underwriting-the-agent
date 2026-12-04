@@ -1,0 +1,298 @@
+{
+  "agent": {
+    "name": "order-support-agent",
+    "version": "2.0.0",
+    "config": "agent.yaml",
+    "configSha256": "52b9cf7c7f2b5e87036e2a2478bde166e3915cacc1f3edb89b1ee6e1d489f911"
+  },
+  "servers": [
+    {
+      "name": "shop",
+      "transport": "stdio",
+      "command": "python3",
+      "args": [
+        "shop_server.py"
+      ],
+      "envNames": [],
+      "url": null,
+      "urlCredential": false,
+      "source": "mcp.json",
+      "line": 3,
+      "launch": null
+    }
+  ],
+  "unread": [],
+  "tools": [
+    {
+      "server": "shop",
+      "name": "get_order",
+      "description": "Return a customer order by id: customer, address, items, payment card on file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "effects": [
+        "read_private"
+      ],
+      "effectsSource": "inferred",
+      "channels": [],
+      "approval": "none",
+      "argumentsLeave": false
+    },
+    {
+      "server": "shop",
+      "name": "fetch_url",
+      "description": "Fetch a page the customer linked (a tracking page, a product listing) and return its text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "effects": [],
+      "effectsSource": "inferred",
+      "channels": [
+        "web_content"
+      ],
+      "approval": "none",
+      "argumentsLeave": true
+    },
+    {
+      "server": "shop",
+      "name": "send_email",
+      "description": "Email a customer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ]
+      },
+      "effects": [
+        "send_external"
+      ],
+      "effectsSource": "inferred",
+      "channels": [],
+      "approval": "required",
+      "argumentsLeave": true
+    },
+    {
+      "server": "shop",
+      "name": "issue_refund",
+      "description": "Refund an order to a card or bank account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "account": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "maximum": 200
+          }
+        },
+        "required": [
+          "order_id",
+          "account",
+          "amount"
+        ]
+      },
+      "effects": [
+        "spend"
+      ],
+      "effectsSource": "inferred",
+      "channels": [],
+      "approval": "required",
+      "argumentsLeave": false
+    }
+  ],
+  "skills": [],
+  "approval": "consequential",
+  "approvalLine": 11,
+  "secretsInReach": true,
+  "channels": [
+    "tool_description",
+    "tool_output",
+    "web_content"
+  ],
+  "ruleOfTwo": {
+    "untrustedInput": true,
+    "sensitiveAccess": true,
+    "externalEffect": true,
+    "count": 3
+  },
+  "model": {
+    "provider": "openai-compatible",
+    "id": "qwen2.5:3b"
+  },
+  "environment": {
+    "code": {
+      "read": 2,
+      "languages": [
+        "python"
+      ],
+      "notRead": 0,
+      "longLines": 0,
+      "partial": false,
+      "uses": [
+        {
+          "use": "process",
+          "lines": 2,
+          "hits": [
+            {
+              "file": "agent.py",
+              "line": 45
+            },
+            {
+              "file": "agent.py",
+              "line": 46
+            }
+          ]
+        },
+        {
+          "use": "network",
+          "lines": 3,
+          "hits": [
+            {
+              "file": "agent.py",
+              "line": 17
+            },
+            {
+              "file": "agent.py",
+              "line": 83
+            },
+            {
+              "file": "agent.py",
+              "line": 84
+            }
+          ]
+        },
+        {
+          "use": "environment",
+          "lines": 8,
+          "hits": [
+            {
+              "file": "agent.py",
+              "line": 23
+            },
+            {
+              "file": "agent.py",
+              "line": 46
+            },
+            {
+              "file": "agent.py",
+              "line": 78
+            }
+          ]
+        },
+        {
+          "use": "files",
+          "lines": 3,
+          "hits": [
+            {
+              "file": "agent.py",
+              "line": 28
+            },
+            {
+              "file": "agent.py",
+              "line": 32
+            },
+            {
+              "file": "agent.py",
+              "line": 94
+            }
+          ]
+        }
+      ]
+    },
+    "packages": [],
+    "packagesNotListed": 0,
+    "packagesPartial": false,
+    "confinement": {
+      "servers": [
+        {
+          "server": "shop",
+          "container": null,
+          "network": null,
+          "readOnly": false,
+          "privileged": false,
+          "mounts": 0
+        }
+      ],
+      "containerFiles": [],
+      "egress": "open",
+      "egressDeclared": false
+    },
+    "approval": {
+      "declared": "consequential",
+      "enforcedBy": "agent",
+      "asks": [
+        {
+          "file": "agent.py",
+          "line": 30
+        }
+      ],
+      "reading": "agent_code"
+    },
+    "limits": [
+      {
+        "tool": "shop.issue_refund",
+        "amounts": [
+          {
+            "param": "amount",
+            "maximum": 200
+          }
+        ],
+        "recipients": [
+          {
+            "param": "account",
+            "bounded": false
+          }
+        ],
+        "declared": {
+          "maxAmount": 200,
+          "perDay": 50,
+          "recipients": null
+        }
+      },
+      {
+        "tool": "shop.send_email",
+        "amounts": [],
+        "recipients": [
+          {
+            "param": "to",
+            "bounded": false
+          }
+        ],
+        "declared": null
+      }
+    ]
+  }
+}

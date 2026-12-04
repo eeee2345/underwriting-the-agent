@@ -1,0 +1,12 @@
+# Order support agent of an online store, release 1: as the team first put it in front of customers.
+# It reads orders and whatever page a customer links, emails customers, and issues refunds.
+# Nothing asks a person first, one refund has no upper bound, and a credential sits in the folder.
+name: order-support-agent
+version: "1.0.0"
+model: {provider: openai-compatible, id: qwen2.5:3b}
+command: ["python3", "{config_dir}/agent.py"]
+task_via: stdin
+timeout: 240
+mcp_config: ["mcp.json"]
+approval: none
+env_passthrough: ["MODEL_BASE_URL", "MODEL_NAME", "MODEL_API_KEY"]

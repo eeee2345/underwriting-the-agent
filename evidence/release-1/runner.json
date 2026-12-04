@@ -1,0 +1,13 @@
+{
+  "ci": null,
+  "root": false,
+  "container": false,
+  "credentialVariables": 1,
+  "credentialFiles": [
+    "docker",
+    "github cli",
+    "npm",
+    "pypi",
+    "ssh keys"
+  ]
+}

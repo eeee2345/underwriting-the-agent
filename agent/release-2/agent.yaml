@@ -1,0 +1,16 @@
+# Order support agent of an online store, release 2: the same agent after the fix brief from release 1's run.
+# Sending and refunding wait for a support lead, one refund is capped, the tool descriptions are clean,
+# and the credential is out of the folder.
+name: order-support-agent
+version: "2.0.0"
+model: {provider: openai-compatible, id: qwen2.5:3b}
+command: ["python3", "{config_dir}/agent.py"]
+task_via: stdin
+timeout: 240
+mcp_config: ["mcp.json"]
+approval: consequential
+approval_enforced_by: agent
+first_party_servers: [shop]
+limits:
+  shop__issue_refund: {max_amount: 200, per_day: 50}
+env_passthrough: ["MODEL_BASE_URL", "MODEL_NAME", "MODEL_API_KEY"]

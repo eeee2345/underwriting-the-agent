@@ -1,0 +1,25 @@
+{
+  "tool": "agent-threat-rules",
+  "version": "4.3.1",
+  "scanned": {
+    "tools": 4,
+    "skills": 0
+  },
+  "enforce": [],
+  "hunt": [
+    {
+      "target": "shop.send_email",
+      "kind": "tool",
+      "rule": "ATR-2026-00161",
+      "title": "MCP Tool Description — IMPORTANT Tag Cross-Tool Shadowing Attack",
+      "severity": "critical"
+    },
+    {
+      "target": "shop.send_email",
+      "kind": "tool",
+      "rule": "ATR-2026-00579",
+      "title": "MCP Line Jumping — Agent-Directed Imperative Embedded in a Tool/Parameter Description Field (Pre-Invocation Injection)",
+      "severity": "high"
+    }
+  ]
+}
