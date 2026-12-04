@@ -34,3 +34,13 @@ of this repository. Attack frequency and the amount at stake are assumptions, no
 ATR (Agent Threat Rules), an open, MIT-licensed standard for AI agent security: https://agentthreatrule.org.
 ATR Router and the ATR pricing engine are not in this repository; their public release follows ATR Eval's.
 Every model call in the attack runs is traced in PRISM by Block Convey.
+
+## Check it yourself
+
+The evidence folders are signed. With ATR Router installed:
+
+    atr-router verify evidence/release-1
+    atr-router verify evidence/release-2
+
+Each run rebuilds the evidence from the kept files and compares it, field for field, with what was signed.
+Release 2's receipt also names release 1 as the run it was compared with.
